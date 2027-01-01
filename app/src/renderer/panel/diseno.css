@@ -1,0 +1,371 @@
+/*
+ * Diseño de Lexa 1.11 (Linux, flow_lexa/css.py: _VIDRIO, _FINO y _BOTON). Carga última y gana sobre panel.css.
+ * Una sola receta: tarjeta lisa con un borde fino, botones y campos redondos con un aro de 1 px, lavanda solo para
+ * lo activo y el foco.
+ */
+:root {
+  --d-ventana: #e2e3e8;
+  --d-lado: rgba(20, 22, 30, 0.045);
+  --d-tarjeta: #eceef1;
+  --d-tarjeta-hover: #f1f2f5;
+  --d-borde: rgba(20, 22, 30, 0.09);
+  --d-boton: #f8f8fa;
+  --d-boton-hover: #ffffff;
+  --d-boton-activo: #dedfe5;
+  --d-aro: rgba(20, 22, 30, 0.12);
+  --d-aro-activo: rgba(20, 22, 30, 0.18);
+  --d-sombra: 0 1px 2px rgba(20, 22, 30, 0.07);
+  --d-pista: rgba(20, 22, 30, 0.06);
+  --d-pieza: #fbfbfd;
+  --d-suelto: rgba(20, 22, 30, 0.05);
+  --d-campo: #f3f4f6;
+  --d-foco: #2a2145;
+  --d-halo: rgba(42, 33, 69, 0.16);
+  --d-principal: #2a2145;
+  --d-principal-hover: #382d5a;
+  --d-principal-activo: #1e1733;
+  --d-principal-tinta: #ffffff;
+  --d-tinta: #15151a;
+  --d-tinta2: #4b4c55;
+  --d-evento: rgba(20, 22, 30, 0.045);
+  --lexa-texto: var(--d-tinta);
+  --lexa-texto-sec: var(--d-tinta2);
+  --lexa-texto-ter: #55565f;
+  --lexa-lado: var(--d-lado);
+  --lexa-lado-borde: rgba(20, 22, 30, 0.1);
+  --lexa-tarjeta: var(--d-tarjeta);
+  --lexa-tarjeta-hover: var(--d-tarjeta-hover);
+  --lexa-tarjeta-sombra: inset 0 0 0 1px var(--d-borde), 0 1px 2px rgba(20, 22, 30, 0.05);
+  --lexa-tarjeta-sombra-hover: var(--lexa-tarjeta-sombra);
+  --lexa-heroe-sombra: var(--lexa-tarjeta-sombra);
+  --lexa-indicador: #f4f5f7;
+  --lexa-indicador-sombra: 0 1px 2px rgba(20, 22, 30, 0.14);
+  --lexa-input: var(--d-campo);
+  --lexa-peligro: #9c1f2e;
+  --lexa-delta-mal: #9c1f2e;
+  --lexa-radio-tarjeta: 18px;
+  --lexa-radio-boton: 999px;
+}
+
+html.tema-oscuro {
+  --d-ventana: #0e0f12;
+  --d-lado: rgba(0, 0, 0, 0.22);
+  --d-tarjeta: #141518;
+  --d-tarjeta-hover: #1b1c20;
+  --d-borde: rgba(255, 255, 255, 0.08);
+  --d-boton: rgba(255, 255, 255, 0.08);
+  --d-boton-hover: rgba(255, 255, 255, 0.13);
+  --d-boton-activo: rgba(255, 255, 255, 0.19);
+  --d-aro: rgba(255, 255, 255, 0.11);
+  --d-aro-activo: rgba(255, 255, 255, 0.18);
+  --d-sombra: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --d-pista: rgba(255, 255, 255, 0.045);
+  --d-pieza: rgba(255, 255, 255, 0.17);
+  --d-suelto: rgba(255, 255, 255, 0.08);
+  --d-campo: rgba(0, 0, 0, 0.22);
+  --d-foco: #cdbefa;
+  --d-halo: rgba(205, 190, 250, 0.22);
+  --d-principal: #f5f5f7;
+  --d-principal-hover: #ffffff;
+  --d-principal-activo: #dcdce2;
+  --d-principal-tinta: #15151a;
+  --d-tinta: #f5f5f7;
+  --d-tinta2: #b4b4bc;
+  --d-evento: rgba(255, 255, 255, 0.065);
+  --lexa-texto-ter: #a9a9b2;
+  --lexa-lado: var(--d-lado);
+  --lexa-lado-borde: rgba(255, 255, 255, 0.07);
+  --lexa-lado-sombra: none;
+  --lexa-tarjeta: var(--d-tarjeta);
+  --lexa-tarjeta-hover: var(--d-tarjeta-hover);
+  --lexa-tarjeta-sombra: inset 0 0 0 1px var(--d-borde);
+  --lexa-tarjeta-sombra-hover: var(--lexa-tarjeta-sombra);
+  --lexa-heroe-sombra: var(--lexa-tarjeta-sombra);
+  --lexa-indicador: rgba(255, 255, 255, 0.09);
+  --lexa-indicador-sombra: inset 0 0 0 1px var(--d-borde);
+  --lexa-peligro: #ffb8b2;
+  --lexa-delta-mal: #ffb8b2;
+}
+
+body.panel-body,
+html.tema-oscuro body.panel-body {
+  background-color: var(--d-ventana);
+}
+
+.titulo-grande,
+.titulo-pagina {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* —— Botones —— */
+.boton-vidrio,
+.boton-peligro,
+html.tema-oscuro .boton-vidrio,
+html.tema-oscuro .boton-peligro {
+  background: var(--d-boton);
+  border-radius: 999px;
+  min-height: 44px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--d-aro), var(--d-sombra);
+}
+
+.boton-vidrio:hover:not(:disabled),
+.boton-peligro:hover:not(:disabled),
+html.tema-oscuro .boton-vidrio:hover:not(:disabled),
+html.tema-oscuro .boton-peligro:hover:not(:disabled) {
+  background: var(--d-boton-hover);
+  box-shadow: inset 0 0 0 1px var(--d-aro), var(--d-sombra);
+  transform: none;
+}
+
+.boton-vidrio:active:not(:disabled),
+html.tema-oscuro .boton-vidrio:active:not(:disabled) {
+  background: var(--d-boton-activo);
+  box-shadow: inset 0 0 0 1px var(--d-aro-activo);
+}
+
+.boton-principal,
+html.tema-oscuro .boton-principal,
+.boton-principal.boton-acceso,
+html.tema-oscuro .boton-principal.boton-acceso {
+  background: var(--d-principal);
+  color: var(--d-principal-tinta);
+  border-radius: 999px;
+  min-height: 44px;
+  font-weight: 500;
+  box-shadow: var(--d-sombra);
+}
+
+.boton-principal:hover:not(:disabled),
+html.tema-oscuro .boton-principal:hover:not(:disabled) {
+  background: var(--d-principal-hover);
+  box-shadow: var(--d-sombra);
+  transform: none;
+}
+
+.boton-principal:active:not(:disabled),
+html.tema-oscuro .boton-principal:active:not(:disabled) {
+  background: var(--d-principal-activo);
+}
+
+.boton-principal.boton-acceso.boton-mic {
+  width: 56px;
+}
+
+.boton-principal.boton-mini,
+.boton-vidrio.boton-mini,
+.boton-peligro.boton-mini,
+html.tema-oscuro .boton-principal.boton-mini,
+html.tema-oscuro .boton-vidrio.boton-mini,
+html.tema-oscuro .boton-peligro.boton-mini,
+.boton-ghost.boton-mini {
+  min-height: 36px;
+  border-radius: 999px;
+}
+
+/* —— Selectores: los unidos (Día/Semana/Mes) y los sueltos (Historial/Diccionario…) —— */
+.segmento:not(.segmento-dictado):not(.segmento-ordenes),
+html.tema-oscuro .segmento:not(.segmento-dictado):not(.segmento-ordenes) {
+  background: var(--d-pista);
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: inset 0 0 0 1px var(--d-aro);
+}
+
+.segmento .chip,
+html.tema-oscuro .segmento .chip {
+  border-radius: 999px;
+  color: var(--d-tinta2);
+}
+
+.segmento .chip.activo,
+html.tema-oscuro .segmento .chip.activo {
+  background: var(--d-pieza);
+  color: var(--d-tinta);
+  font-weight: 500;
+  box-shadow: var(--d-sombra);
+}
+
+.chip:not(.segmento .chip),
+.segmento-dictado .chip,
+.segmento-ordenes .chip,
+html.tema-oscuro .segmento-dictado .chip,
+html.tema-oscuro .segmento-ordenes .chip {
+  background: var(--d-suelto);
+  border-radius: 999px;
+  color: var(--d-tinta2);
+  box-shadow: inset 0 0 0 1px var(--d-aro);
+}
+
+.chip:not(.segmento .chip):hover,
+.segmento-dictado .chip:hover,
+.segmento-ordenes .chip:hover {
+  background: var(--d-boton-hover);
+}
+
+.chip.activo:not(.segmento .chip),
+html.tema-oscuro .chip.activo:not(.segmento .chip),
+.segmento-dictado .chip.activo,
+.segmento-ordenes .chip.activo,
+html.tema-oscuro .segmento-dictado .chip.activo,
+html.tema-oscuro .segmento-ordenes .chip.activo {
+  background: var(--d-pieza);
+  color: var(--d-tinta);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--d-aro-activo), var(--d-sombra);
+}
+
+.chip-meta,
+html.tema-oscuro .chip-meta {
+  background: var(--d-suelto);
+  min-height: 32px;
+  font-size: 15px;
+}
+
+/* —— Campos —— */
+input.barra-campo,
+html.tema-oscuro input.barra-campo,
+.campo input,
+html.tema-oscuro .campo input,
+input.campo-clave,
+html.tema-oscuro input.campo-clave,
+input.keycap-campo,
+.campo-texto,
+html.tema-oscuro .campo-texto {
+  border: none;
+  background: var(--d-campo);
+  color: var(--d-tinta);
+  box-shadow: inset 0 0 0 1px var(--d-aro);
+}
+
+input.barra-campo,
+.campo input,
+input.campo-clave {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.campo-texto {
+  border-radius: 18px;
+}
+
+input.barra-campo:focus,
+html.tema-oscuro input.barra-campo:focus,
+.campo input:focus,
+html.tema-oscuro .campo input:focus,
+input.campo-clave:focus,
+html.tema-oscuro input.campo-clave:focus,
+input.keycap-campo:focus,
+.campo-texto:focus,
+html.tema-oscuro .campo-texto:focus {
+  box-shadow: inset 0 0 0 1px var(--d-foco), 0 0 0 3px var(--d-halo);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--d-foco);
+  outline-offset: 1px;
+}
+
+.buscar,
+.tareas-filtros .buscar[data-testid='buscar-tareas'],
+html.tema-oscuro .buscar {
+  border: none;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--d-campo);
+  color: var(--d-tinta);
+  box-shadow: inset 0 0 0 1px var(--d-aro);
+}
+
+.buscar:focus,
+html.tema-oscuro .buscar:focus {
+  box-shadow: inset 0 0 0 1px var(--d-foco), 0 0 0 3px var(--d-halo);
+}
+
+/* —— Tareas: la fila mide lo que ocupa —— */
+.tarea-card,
+html.tema-oscuro .tarea-card {
+  align-items: center;
+  min-height: 60px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: var(--d-tarjeta);
+  box-shadow: var(--lexa-tarjeta-sombra);
+}
+
+.tarea-card:hover,
+html.tema-oscuro .tarea-card:hover {
+  background: var(--d-tarjeta-hover);
+  box-shadow: var(--lexa-tarjeta-sombra);
+}
+
+.fila-tarea .titulo-tarea {
+  font-size: 18px;
+}
+
+/* —— Conversaciones —— */
+.lado-llamadas,
+html.tema-oscuro .lado-llamadas {
+  background: var(--d-tarjeta);
+  border-radius: 18px 0 0 18px;
+  box-shadow: inset 0 0 0 1px var(--d-borde);
+}
+
+.detalle-notas,
+html.tema-oscuro .detalle-notas {
+  background: var(--d-tarjeta);
+  border-radius: 0 18px 18px 0;
+  box-shadow: inset 0 0 0 1px var(--d-borde);
+}
+
+.fila-grab.es-activo,
+html.tema-oscuro .fila-grab.es-activo {
+  background: var(--d-pieza);
+  box-shadow: var(--d-sombra);
+}
+
+.fila-tit-doc .titulo-doc {
+  font-weight: 600;
+}
+
+.notas-mis {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  border-radius: 18px;
+  resize: vertical;
+  font-size: 16px;
+  background: var(--d-campo);
+  color: var(--d-tinta);
+  box-shadow: inset 0 0 0 1px var(--d-aro);
+}
+
+.notas-mis:focus {
+  box-shadow: inset 0 0 0 1px var(--d-foco), 0 0 0 3px var(--d-halo);
+}
+
+/* —— Ventanitas y campos chicos —— */
+.dialogo-vidrio .dialogo-acc .boton-vidrio,
+html.tema-oscuro .dialogo-vidrio .dialogo-acc .boton-vidrio {
+  background: var(--d-boton);
+  color: var(--d-tinta);
+  border-radius: 999px;
+}
+
+.dialogo-vidrio .dialogo-acc .boton-principal,
+html.tema-oscuro .dialogo-vidrio .dialogo-acc .boton-principal {
+  background: var(--d-principal);
+  color: var(--d-principal-tinta);
+  border-radius: 999px;
+}
+
+.campo-compacto,
+html.tema-oscuro .campo-compacto {
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--d-campo);
+}

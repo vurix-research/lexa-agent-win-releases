@@ -1,0 +1,28 @@
+{
+  "segundos_dictado": [
+    [
+      {
+        "segundos": 12.5
+      },
+      12.5
+    ],
+    [
+      {
+        "ms": 2500
+      },
+      2.5
+    ],
+    [
+      {
+        "palabras": 150
+      },
+      60.0
+    ]
+  ],
+  "groq_defaults": {
+    "usd_hora": 0.04,
+    "tope": 2.0,
+    "ppm": 150
+  },
+  "presupuesto_mes_default": 60.0
+}

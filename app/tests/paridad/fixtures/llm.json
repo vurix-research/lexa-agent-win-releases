@@ -1,0 +1,49 @@
+{
+  "query_parece_personal": [
+    [
+      "hola mundo",
+      false
+    ],
+    [
+      "mail a ana@ejemplo.com",
+      true
+    ],
+    [
+      "clave sk-ant-abc1234567890",
+      true
+    ],
+    [
+      "tarjeta 1234567890123456",
+      true
+    ]
+  ],
+  "bloquear_si_personal": [
+    [
+      "ok",
+      null
+    ],
+    [
+      "x@y.com",
+      "Eso parece tener datos personales (mail, clave o número largo). No lo mando a la búsqueda web; reformulá sin esos datos."
+    ]
+  ],
+  "pregunta_compleja": [
+    [
+      "qué hora es",
+      false
+    ],
+    [
+      "compará pros y contras de A versus B en detalle",
+      true
+    ],
+    [
+      "palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra palabra",
+      true
+    ]
+  ],
+  "modelos_default": {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5"
+  },
+  "msg_privacidad": "Eso parece tener datos personales (mail, clave o número largo). No lo mando a la búsqueda web; reformulá sin esos datos."
+}

@@ -1,0 +1,131 @@
+{
+  "name": "lexa-agent-win",
+  "version": "0.5.2",
+  "private": true,
+  "repository": "github:vurix-research/lexa-windows",
+  "description": "Lexa Agent for Windows — dictation and voice orders",
+  "author": "Vurix Research <contact@vurix.site>",
+  "license": "MIT",
+  "main": "dist-electron/main/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.node.json --noEmit && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "pack:win": "electron-builder --win nsis --x64 --publish never",
+    "release:win": "electron-builder --win nsis --x64 --publish always"
+  },
+  "optionalDependencies": {
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^24.0.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.28.0",
+    "playwright": "^1.52.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.0",
+    "vite": "^6.3.5",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vitest": "^3.1.4"
+  },
+  "build": {
+    "appId": "site.vurix.lexa",
+    "copyright": "Copyright © 2026 Vurix Research",
+    "productName": "Lexa Win",
+    "executableName": "LexaWin",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "vurix-research",
+        "repo": "lexa-windows",
+        "releaseType": "release"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "../docs/legal.md",
+        "to": "LEGAL.md"
+      },
+      {
+        "from": "../docs/privacy.md",
+        "to": "PRIVACY.md"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "node_modules/electron/dist/LICENSES.chromium.html",
+        "to": "LICENSES.chromium.html"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "LexaWin-Setup.${ext}"
+    },
+    "nsis": {
+      "guid": "5861f6d3-895d-51f1-95d2-7bee72b14fe7",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lexa Win",
+      "include": "installer.nsh",
+      "license": "license.txt",
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Lexa Win ${version}"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true,
+    "uiohook-napi": true,
+    "electron-winstaller": false
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+/* Valores portados de flow_lexa.motion → CSS. Todo < 250 ms salvo conteo/barras. */
+
+@keyframes pulso-rojo {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes pildora-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bloque-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.punto-rojo {
+  animation: pulso-rojo var(--lexa-pulso-ms) ease-in-out infinite;
+}
+
+.pildora {
+  animation: pildora-in var(--lexa-toast-in-ms) ease-out;
+  transition: opacity 220ms ease;
+}
+
+.entra-bloque {
+  animation: bloque-entra 250ms ease-out both;
+}
+
+.entra-item {
+  animation: fade-slide-in var(--lexa-item-ms) var(--lexa-curva) both;
+}
+
+.tarjeta,
+.tarjeta-kpi {
+  transition:
+    transform 240ms var(--lexa-curva),
+    box-shadow 240ms ease-out,
+    background-color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.tarjeta:hover,
+.tarjeta-kpi:hover {
+  transform: translateY(-2px);
+}
+
+.boton,
+.nav-item,
+.chip-tema {
+  transition:
+    transform 200ms var(--lexa-curva),
+    box-shadow 200ms ease-out,
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.boton:hover,
+.chip-tema:hover {
+  transform: translateY(-1px);
+}
+
+.boton:active,
+.chip-tema:active,
+.nav-item:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+.nav-item:hover .nav-label {
+  transform: translateX(3px);
+}
+
+.nav-label {
+  transition: transform 220ms var(--lexa-curva), color 180ms ease-out;
+}
+
+.nav-item.es-activo .nav-label {
+  transform: none;
+}
+
+.indicador-nav {
+  transition:
+    transform var(--lexa-indicador-ms) var(--lexa-curva),
+    height var(--lexa-indicador-ms) var(--lexa-curva);
+}
+
+.barra-fill {
+  transform-origin: left center;
+  transition: transform var(--lexa-barra-ms) var(--lexa-curva);
+}
+
+.spark-bar {
+  transform-origin: bottom center;
+  transition: transform var(--lexa-barra-ms) var(--lexa-curva);
+}
+
+html.reducir-movimiento .punto-rojo,
+html.reducir-movimiento .pildora,
+html.reducir-movimiento .entra-bloque,
+html.reducir-movimiento .entra-item {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+html.reducir-movimiento .tarjeta:hover,
+html.reducir-movimiento .tarjeta-kpi:hover,
+html.reducir-movimiento .boton:hover,
+html.reducir-movimiento .boton:active,
+html.reducir-movimiento .chip-tema:hover,
+html.reducir-movimiento .chip-tema:active,
+html.reducir-movimiento .nav-item:hover .nav-label {
+  transform: none;
+}
+
+html.reducir-movimiento .indicador-nav,
+html.reducir-movimiento .barra-fill,
+html.reducir-movimiento .spark-bar,
+html.reducir-movimiento .tarjeta,
+html.reducir-movimiento .tarjeta-kpi,
+html.reducir-movimiento .boton,
+html.reducir-movimiento .nav-label {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    /* clase se aplica también por JS; este media es respaldo */
+  }
+  .entra-bloque,
+  .entra-item,
+  .pildora,
+  .punto-rojo {
+    animation: none !important;
+  }
+  .tarjeta:hover,
+  .tarjeta-kpi:hover,
+  .boton:hover,
+  .boton:active {
+    transform: none !important;
+  }
+}

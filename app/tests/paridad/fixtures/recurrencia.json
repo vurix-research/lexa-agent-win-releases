@@ -1,0 +1,53 @@
+{
+  "parse_rrule": [
+    [
+      "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TH",
+      {
+        "freq": "weekly",
+        "interval": 1,
+        "byweekday": [
+          0,
+          3
+        ]
+      }
+    ],
+    [
+      "FREQ=DAILY;INTERVAL=2",
+      {
+        "freq": "daily",
+        "interval": 2
+      }
+    ],
+    [
+      "",
+      {}
+    ]
+  ],
+  "texto_humano": [
+    [
+      "FREQ=DAILY;INTERVAL=1",
+      "todos los días"
+    ],
+    [
+      "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO",
+      "todos los lunes"
+    ],
+    [
+      "FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=15",
+      "cada 15 del mes"
+    ]
+  ],
+  "a_rrule": [
+    [
+      {
+        "freq": "weekly",
+        "interval": 1,
+        "byweekday": [
+          0,
+          3
+        ]
+      },
+      "FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TH"
+    ]
+  ]
+}

@@ -1,0 +1,116 @@
+/* Tokens portados de flow_lexa/css.py (ESCALA_FUENTE=1.2: los px ya vienen escalados y redondeados). */
+@font-face {
+  font-family: 'Figtree';
+  src: url('./fonts/Figtree-VF.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --s: 1.2;
+  /* Lavanda Nudo: acento claro #2A2145, oscuro #CDBEFA */
+  --lexa-lavanda: #2a2145;
+  --lexa-lavanda-media: #6f64d6;
+  --lexa-lavanda-suave: #a99ce8;
+  --lexa-lavanda-t07: rgba(42, 33, 69, 0.07);
+  --lexa-lavanda-t08: rgba(42, 33, 69, 0.08);
+  --lexa-lavanda-t10: rgba(42, 33, 69, 0.1);
+  --lexa-texto: #1d1d1f;
+  --lexa-texto-sec: #5f6168;
+  --lexa-texto-ter: #6e6e73;
+  --lexa-nav: #3a3d45;
+  --lexa-vidrio: rgba(244, 245, 248, 0.72);
+  --lexa-fondo: rgba(255, 255, 255, 0.72);
+  --lexa-fondo-solido: #eef1f7;
+  --lexa-lado: transparent;
+  --lexa-lado-borde: rgba(16, 18, 27, 0.1);
+  --lexa-lado-sombra: none;
+  --lexa-tarjeta: rgba(255, 255, 255, 0.92);
+  --lexa-tarjeta-hover: rgba(255, 255, 255, 0.97);
+  --lexa-tarjeta-sombra: 0 1px 2px rgba(16, 18, 27, 0.1);
+  --lexa-tarjeta-sombra-hover: 0 1px 3px rgba(16, 18, 27, 0.14);
+  --lexa-heroe-sombra: 0 1px 2px rgba(16, 18, 27, 0.1);
+  --lexa-indicador: rgba(255, 255, 255, 0.92);
+  --lexa-indicador-sombra: 0 1px 2px rgba(16, 18, 27, 0.1);
+  --lexa-hover-nav: rgba(118, 118, 128, 0.07);
+  --lexa-input: rgba(255, 255, 255, 0.72);
+  --lexa-sep: rgba(16, 18, 27, 0.1);
+  --lexa-acento: var(--lexa-lavanda);
+  --lexa-barra: #1d1d1f;
+  --lexa-delta-ok: #1f4d36;
+  --lexa-delta-mal: #b3402f;
+  --lexa-peligro: #c43d4b;
+  --lexa-fuente: 'Figtree', 'Segoe UI', 'Adwaita Sans', system-ui, sans-serif;
+  --lexa-radio-ventana: 24px;
+  --lexa-radio-tarjeta: 12px;
+  --lexa-radio-boton: 8px;
+  --lexa-lado-ancho: 326px;
+  --lexa-switch-ms: 180ms;
+  --lexa-pulso-ms: 1400ms;
+  --lexa-toast-in-ms: 220ms;
+  --lexa-pagina-ms: 200ms;
+  --lexa-indicador-ms: 200ms;
+  --lexa-conteo-ms: 600ms;
+  --lexa-barra-ms: 560ms;
+  --lexa-item-ms: 220ms;
+  --lexa-item-stagger-ms: 36ms;
+  --lexa-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.tema-oscuro {
+  --lexa-lavanda: #cdbefa;
+  --lexa-lavanda-media: #9c8fe8;
+  --lexa-lavanda-suave: #6f64d6;
+  --lexa-lavanda-t07: rgba(205, 190, 250, 0.1);
+  --lexa-lavanda-t08: rgba(205, 190, 250, 0.12);
+  --lexa-lavanda-t10: rgba(205, 190, 250, 0.14);
+  --lexa-fondo: rgba(7, 9, 11, 0.84);
+  --lexa-fondo-solido: #0a0c0f;
+  --lexa-lado: rgba(4, 5, 7, 0.6);
+  --lexa-lado-borde: rgba(255, 255, 255, 0.1);
+  --lexa-lado-sombra: inset -1px 0 0 rgba(0, 0, 0, 0.35);
+  --lexa-vidrio: rgba(36, 36, 40, 0.78);
+  --lexa-texto: #f5f5f7;
+  --lexa-texto-sec: #a1a1a6;
+  --lexa-texto-ter: #a1a1a6;
+  --lexa-nav: #c7c7cc;
+  --lexa-tarjeta: rgba(18, 19, 22, 0.92);
+  --lexa-tarjeta-hover: rgba(26, 27, 31, 0.96);
+  --lexa-tarjeta-sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --lexa-tarjeta-sombra-hover: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --lexa-heroe-sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --lexa-indicador: rgba(18, 19, 22, 0.92);
+  --lexa-indicador-sombra: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --lexa-hover-nav: rgba(255, 255, 255, 0.05);
+  --lexa-input: rgba(16, 17, 19, 0.9);
+  --lexa-sep: rgba(255, 255, 255, 0.12);
+  --lexa-barra: #f2f2f4;
+  --lexa-delta-ok: #78bd99;
+  --lexa-delta-mal: #ff8f80;
+  --lexa-peligro: #ff8a9a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--lexa-fondo-solido);
+  font-family: var(--lexa-fuente);
+  letter-spacing: -0.15px;
+  font-weight: 450;
+  color: var(--lexa-texto);
+  user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}

@@ -1,0 +1,38 @@
+{
+  "parece_pedido": [
+    [
+      "qué clima hace",
+      true
+    ],
+    [
+      "va a llover mañana",
+      true
+    ],
+    [
+      "qué tengo mañana en la agenda",
+      false
+    ]
+  ],
+  "extraer_ciudad": [
+    [
+      "clima en Boston",
+      "Boston"
+    ],
+    [
+      "",
+      "London"
+    ]
+  ],
+  "quiere_manana": [
+    [
+      "va a llover mañana",
+      true
+    ],
+    [
+      "clima ahora",
+      false
+    ]
+  ],
+  "ciudad_default": "London",
+  "frase_clima_fake": "En London, England hay 27°C (sensación 29°C). sin lluvia ahora. hoy entre 23 y 30°C. mañana 22–29°C, lluvia ~70%."
+}

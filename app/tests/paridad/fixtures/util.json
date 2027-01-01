@@ -1,0 +1,165 @@
+{
+  "miles": [
+    [
+      0,
+      "0"
+    ],
+    [
+      1234,
+      "1.234"
+    ],
+    [
+      1000000,
+      "1.000.000"
+    ]
+  ],
+  "truncar": [
+    [
+      "hola mundo",
+      80,
+      "hola mundo"
+    ],
+    [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      10,
+      "xxxxxxxxx…"
+    ]
+  ],
+  "normalizar": [
+    [
+      "¡Hola, Andrés!",
+      "hola andres"
+    ],
+    [
+      "ÁÉÍÓÚ ü",
+      "aeiou u"
+    ]
+  ],
+  "formatear_fecha": [
+    [
+      "2026-10-24T14:32:01-04:00",
+      "24/10 14:32"
+    ],
+    [
+      "",
+      "—"
+    ]
+  ],
+  "formatear_hora": [
+    [
+      "2026-10-24T14:32:01-04:00",
+      "14:32"
+    ]
+  ],
+  "formatear_usd": [
+    [
+      0.012,
+      4,
+      "0,0120"
+    ],
+    [
+      1,
+      2,
+      "1,00"
+    ]
+  ],
+  "formatear_bytes": [
+    [
+      48,
+      "48 B"
+    ],
+    [
+      1536,
+      "1,5 KB"
+    ],
+    [
+      5000000,
+      "4,8 MB"
+    ]
+  ],
+  "marca_tiempo": [
+    [
+      12.4,
+      "00:12"
+    ],
+    [
+      65,
+      "01:05"
+    ]
+  ],
+  "saludo": [
+    [
+      5,
+      "Buenos días"
+    ],
+    [
+      13,
+      "Buenas tardes"
+    ],
+    [
+      21,
+      "Buenas noches"
+    ]
+  ],
+  "tiempo_ahorrado": [
+    [
+      12,
+      [
+        "12",
+        "min"
+      ]
+    ],
+    [
+      60,
+      [
+        "1",
+        "horas"
+      ]
+    ],
+    [
+      90,
+      [
+        "1,5",
+        "horas"
+      ]
+    ]
+  ],
+  "formatear_duracion": [
+    [
+      5,
+      "5 s"
+    ],
+    [
+      90,
+      "1 min"
+    ],
+    [
+      3700,
+      "61 min"
+    ]
+  ],
+  "preview_plano": [
+    [
+      "# Título\n\nHola mundo bonito.",
+      "Hola mundo bonito."
+    ]
+  ],
+  "envolver_palabras": [
+    [
+      "uno dos tres cuatro",
+      8,
+      2,
+      "uno dos\ntres…"
+    ]
+  ],
+  "error_humano": [
+    [
+      "ENOSPC no space left",
+      "No hay espacio en el disco. Liberá un poco y reintentá."
+    ],
+    [
+      "permission denied EACCES",
+      "No pude escribir el archivo. Revisá permisos de la carpeta de Lexa."
+    ]
+  ]
+}

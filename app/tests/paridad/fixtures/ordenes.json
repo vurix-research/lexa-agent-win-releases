@@ -1,0 +1,216 @@
+{
+  "frases": [
+    {
+      "frase": "qué clima hace",
+      "intent": "clima",
+      "local": true,
+      "q": "London",
+      "extra": ""
+    },
+    {
+      "frase": "clima en London",
+      "intent": "clima",
+      "local": true,
+      "q": "London",
+      "extra": ""
+    },
+    {
+      "frase": "va a llover mañana",
+      "intent": "clima",
+      "local": true,
+      "q": "London",
+      "extra": "manana"
+    },
+    {
+      "frase": "cómo está el tiempo en Boston",
+      "intent": "clima",
+      "local": true,
+      "q": "Boston",
+      "extra": ""
+    },
+    {
+      "frase": "qué temperatura hace",
+      "intent": "clima",
+      "local": true,
+      "q": "London",
+      "extra": ""
+    },
+    {
+      "frase": "qué hora es",
+      "intent": "hora",
+      "local": true,
+      "q": "",
+      "extra": ""
+    },
+    {
+      "frase": "decime la hora",
+      "intent": "hora",
+      "local": true,
+      "q": "",
+      "extra": ""
+    },
+    {
+      "frase": "qué fecha es",
+      "intent": "fecha",
+      "local": true,
+      "q": "",
+      "extra": ""
+    },
+    {
+      "frase": "qué día es hoy",
+      "intent": "fecha",
+      "local": true,
+      "q": "",
+      "extra": ""
+    },
+    {
+      "frase": "abrir youtube",
+      "intent": "abrir",
+      "local": true,
+      "q": "youtube",
+      "extra": ""
+    },
+    {
+      "frase": "abrí gmail",
+      "intent": "abrir",
+      "local": true,
+      "q": "gmail",
+      "extra": ""
+    },
+    {
+      "frase": "open spotify",
+      "intent": "abrir",
+      "local": true,
+      "q": "spotify",
+      "extra": ""
+    },
+    {
+      "frase": "abrí el bloc de notas",
+      "intent": "abrir",
+      "local": true,
+      "q": "notepad",
+      "extra": ""
+    },
+    {
+      "frase": "abrir calculadora",
+      "intent": "abrir",
+      "local": true,
+      "q": "calculadora",
+      "extra": ""
+    },
+    {
+      "frase": "abrí github",
+      "intent": "abrir",
+      "local": true,
+      "q": "github",
+      "extra": ""
+    },
+    {
+      "frase": "mis tareas",
+      "intent": "tarea_listar",
+      "local": true,
+      "q": "",
+      "extra": "hoy"
+    },
+    {
+      "frase": "mostrame las tareas",
+      "intent": "tarea_listar",
+      "local": true,
+      "q": "",
+      "extra": "hoy"
+    },
+    {
+      "frase": "qué tareas tengo",
+      "intent": "tarea_listar",
+      "local": true,
+      "q": "",
+      "extra": "hoy"
+    },
+    {
+      "frase": "lista de tareas",
+      "intent": "tarea_listar",
+      "local": true,
+      "q": "",
+      "extra": "hoy"
+    },
+    {
+      "frase": "agregá una tarea de comprar pan",
+      "intent": "tarea_crear",
+      "local": true,
+      "q": "agregá una tarea de comprar pan",
+      "extra": ""
+    },
+    {
+      "frase": "nueva tarea llamar al dentista",
+      "intent": "tarea_crear",
+      "local": true,
+      "q": "nueva tarea llamar al dentista",
+      "extra": ""
+    },
+    {
+      "frase": "anotá tarea pagar la luz",
+      "intent": "tarea_crear",
+      "local": true,
+      "q": "anotá tarea pagar la luz",
+      "extra": ""
+    },
+    {
+      "frase": "tengo que estudiar inglés",
+      "intent": "tarea_crear",
+      "local": true,
+      "q": "tengo que estudiar inglés",
+      "extra": ""
+    },
+    {
+      "frase": "marcar como hecha comprar pan",
+      "intent": "tarea_completar",
+      "local": true,
+      "q": "comprar pan",
+      "extra": ""
+    },
+    {
+      "frase": "ya hice la tarea de estudiar",
+      "intent": "tarea_completar",
+      "local": true,
+      "q": "estudiar",
+      "extra": ""
+    },
+    {
+      "frase": "qué tengo hoy en la agenda",
+      "intent": "agenda_listar",
+      "local": true,
+      "q": "",
+      "extra": "hoy"
+    },
+    {
+      "frase": "agenda de mañana",
+      "intent": "agenda_listar",
+      "local": true,
+      "q": "",
+      "extra": "manana"
+    },
+    {
+      "frase": "agendá dentista mañana a las 10",
+      "intent": "agenda_crear",
+      "local": true,
+      "q": "agendá dentista mañana a las 10",
+      "extra": ""
+    },
+    {
+      "frase": "poné reunión el viernes a las 15 en el calendario",
+      "intent": "agenda_crear",
+      "local": true,
+      "q": "poné reunión el viernes a las 15 en el calendario",
+      "extra": ""
+    },
+    {
+      "frase": "anotá en la agenda café con ana el lunes a las 9",
+      "intent": "agenda_crear",
+      "local": true,
+      "q": "anotá en la agenda café con ana el lunes a las 9",
+      "extra": ""
+    }
+  ],
+  "n": 30,
+  "nota": "intenciones nivel 0 sin red; generadas con lexa_bot.clima + reglas portadas"
+}

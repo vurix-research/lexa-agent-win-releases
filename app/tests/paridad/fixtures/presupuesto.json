@@ -1,0 +1,9 @@
+{
+  "defecto": 60.0,
+  "guardar_ok": 20.5,
+  "guardar_errores": [
+    "abc",
+    "0",
+    "-1"
+  ]
+}

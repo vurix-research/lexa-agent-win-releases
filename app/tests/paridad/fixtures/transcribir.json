@@ -1,0 +1,39 @@
+{
+  "intercalar": [
+    {
+      "t": 1.0,
+      "marca": "00:01",
+      "quien": "Yo",
+      "texto": "primero"
+    },
+    {
+      "t": 5.0,
+      "marca": "00:05",
+      "quien": "Yo",
+      "texto": "chau"
+    },
+    {
+      "t": 5.0,
+      "marca": "00:05",
+      "quien": "Otra persona",
+      "texto": "hola"
+    }
+  ],
+  "como_texto": "00:01 Yo: primero\n00:05 Yo: chau\n00:05 Otra persona: hola",
+  "texto_progreso": [
+    [
+      {
+        "fase": "transcribiendo",
+        "hecho_min": 2,
+        "total_min": 5
+      },
+      "Transcribiendo 2 de 5 min"
+    ],
+    [
+      {
+        "fase": "resumiendo"
+      },
+      "Lexa está resumiendo…"
+    ]
+  ]
+}

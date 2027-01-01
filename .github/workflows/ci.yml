@@ -1,0 +1,102 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          LEXA_FAKE_ASR: '1'
+      - name: Install Playwright Chromium (electron harness)
+        run: npx playwright install --with-deps chromium
+      - name: E2E panel + píldora (capturas)
+        run: xvfb-run -a npx playwright test
+        env:
+          LEXA_FAKE_ASR: '1'
+          LEXA_E2E_PANEL: '1'
+          LEXA_DEV_PILDORA: '1'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        continue-on-error: true # sin cupo de almacenamiento en GitHub no es una falla del código
+        if: always()
+        with:
+          name: capturas-linux
+          path: app/test-results/capturas/
+          retention-days: 14
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    needs: linux
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          LEXA_FAKE_ASR: '1'
+      - name: Install Playwright Chromium (electron harness)
+        run: npx playwright install chromium
+      - name: Smoke e2e + capturas
+        run: npx playwright test
+        env:
+          LEXA_FAKE_ASR: '1'
+          LEXA_DEV_PILDORA: '1'
+          LEXA_E2E_PANEL: '1'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        continue-on-error: true # sin cupo de almacenamiento en GitHub no es una falla del código
+        if: always()
+        with:
+          name: capturas-windows
+          path: app/test-results/capturas/
+          retention-days: 14
+      - name: Build NSIS
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        continue-on-error: true # sin cupo de almacenamiento en GitHub no es una falla del código
+        with:
+          name: LexaWin-Setup
+          path: app/release/*.exe
+          retention-days: 14
+      - name: Silent install + smoke + uninstall
+        shell: pwsh
+        run: ./scripts/ci-install-smoke.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        continue-on-error: true # sin cupo de almacenamiento en GitHub no es una falla del código
+        if: always()
+        with:
+          name: ci-install-smoke-log
+          path: |
+            app/test-results/ci-install-smoke.log
+            app/test-results/LexaWin-log.txt
+          retention-days: 14
+          if-no-files-found: warn
